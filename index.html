@@ -1,1 +1,33 @@
-
+<!DOCTYPE html>
+<html>
+<head>
+<title>Phishing Checker</title>
+<style>
+body{font-family:Arial;text-align:center;padding:30px;background:#f0f0f0}
+input{width:80%;padding:12px;font-size:16px}
+button{padding:12px 20px;background:#1f883d;color:white;border:none;font-size:16px;cursor:pointer}
+#result{margin-top:20px;font-size:20px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>🔒 Phishing Link Checker</h1>
+<p>Paste a link to check if it is safe or phishing</p>
+<input type="text" id="url" placeholder="https://example.com">
+<br><br>
+<button onclick="check()">Check Link</button>
+<div id="result"></div>
+<script>
+function check(){
+  let url = document.getElementById("url").value.toLowerCase();
+  let result = document.getElementById("result");
+  if(url.includes("@") || url.includes("free") && url.includes("prize") || url.includes("login") && url.includes("verify")){
+    result.innerHTML = "⚠️ HIGH RISK - Phishing!";
+    result.style.color = "red";
+  } else {
+    result.innerHTML = "✅ SAFE";
+    result.style.color = "green";
+  }
+}
+</script>
+</body>
+  </html>
