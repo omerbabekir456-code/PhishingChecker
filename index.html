@@ -74,4 +74,43 @@
 </head>
 <body>
   <div class="box">
-    <div style
+    
+    <div style="font-size:50px;">🔒</div>
+    <h1>Phishing Link Checker</h1>
+    <p>Paste any suspicious link here to check if it looks safe or dangerous.</p>
+    
+    <input id="urlInput" type="text" placeholder="Paste link here... e.g. https://google.com">
+    <button onclick="checkLink()">Check Link</button>
+    
+    <div id="result"></div>
+  </div>
+
+<script>
+function checkLink() {
+  let url = document.getElementById('urlInput').value.trim();
+  let result = document.getElementById('result');
+  if (!url) {
+    result.className = 'warn';
+    result.innerHTML = '⚠️ Please paste a link first';
+    return;
+  }
+  if (!url.startsWith('http')) url = 'https://' + url;
+  let lower = url.toLowerCase();
+  let suspicious = ['login', 'verify', 'free', 'gift', 'winner', 'secure-account', 'update', 'confirm', 'paypal-', 'apple-id', 'bank'];
+  let isIP = /https?:\/\/\d+\.\d+\.\d+\.\d+/.test(url);
+  let hasAt = url.includes('@');
+  let tooManyDashes = (url.match(/-/g) || []).length > 3;
+  if (isIP || hasAt || lower.includes('phish')) {
+    result.className = 'danger';
+    result.innerHTML = '🚨 DANGER - This link looks like PHISHING!<span class="small">Do NOT open it. It uses tricks to steal your info.</span>';
+  } else if (suspicious.some(w => lower.includes(w)) || tooManyDashes || !lower.startsWith('https://')) {
+    result.className = 'warn';
+    result.innerHTML = '⚠️ SUSPICIOUS - Be careful!<span class="small">This link has suspicious words. Do not enter your password.</span>';
+  } else {
+    result.className = 'safe';
+    result.innerHTML = '✅ SAFE - Looks OK<span class="small">No obvious phishing signs found. Still be careful.</span>';
+  }
+}
+</script>
+</body>
+</html>
