@@ -2,15 +2,23 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الواجب الدراسي | فحص أمان الموقع وعرض الملف</title>
-<style>
-  body{font-family:Tahoma,Arial,sans-serif;background:#eef2f5;margin:0;padding:15px;color:#222}
-  .box{max-width:750px;margin:auto;background:#fff;padding:25px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.1)}
-  h1,h2{text-align:center;color:#0b4f6c}
-  p{line-height:1.9;font-size:17px}
-  .safe{background:#e6f7e6;border:1px solid #2e9e4f;padding:15px;border-radius:10px}
-  .not-safe{background:#fdecec;border:1px solid #d9534f;padding:15px;border-radius:10px}
-  .btn{display:block;text-align:center;background:#0b4f6c;color:#fff;padding:14px;border-radius:10px;text-decoration:none;margin-top:15px;font-size:18px}
-  iframe{width:100%;height:600px;border:1px solid #ccc;border-radius:10px;margin-top:15px}
-  .footer{text
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الواجب الدراسي | فحص أمان الموقع</title>
+<style>body{font-family:Tahoma;background:#eee;padding:12px} .b{max-width:700px;margin:auto;background:#fff;padding:20px;border-radius:12px} h1,h2{text-align:center;color:#0b4f6c} p{line-height:1.8} .ok{background:#e6f7e6;padding:12px;border-radius:8px} .btn{display:block;text-align:center;background:#0b4f6c;color:#fff;padding:12px;border-radius:8px;text-decoration:none} iframe{width:100%;height:550px;border:1px solid #ccc;margin-top:12px}</style>
+</head>
+<body>
+<div class="b">
+<h1>الواجب الدراسي</h1>
+<p>أهلاً بك يا دكتور، هذه الصفحة لعرض الواجب الدراسي والتأكد من أمان الاتصال قبل عرض الملف.</p>
+<div class="ok" id="s"></div>
+<p><b>نتيجة الفحص:</b> <span id="r">جارٍ الفحص...</span></p>
+<p><b>نوع الاتصال:</b> <span id="p"></span></p>
+<p><b>الرابط:</b> <span id="u"></span></p>
+<h2>ملف الواجب</h2>
+<p>الملف فيه 4 صور: كود البرنامج، تنفيذ البرنامج، كود الاختبار، تنفيذ الاختبار.</p>
+<a class="btn" href="عبق هاشم.pdf" download>تحميل ملف الواجب PDF</a>
+<iframe src="عبق هاشم.pdf"></iframe>
+<p>لو الملف ما ظهر، اضغط زر التحميل.</p>
+</div>
+<script>
+var sec=window.isSecureContext;var pro=location.protocol;document.getElementById('p').textContent=pro;document.getElementById('u').textContent=location.href;if(sec&&pro==='https:'){document.getElementById('s').innerHTML='✅ <b>الموقع آمن</b> - الاتصال عبر HTTPS';document.getElementById('r').textContent='الموقع آمن - مشفر';}else{document.getElementById('s').innerHTML='⚠️ <b>الموقع غير آمن</b> - الاتصال عبر HTTP';
