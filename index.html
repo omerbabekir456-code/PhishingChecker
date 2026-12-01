@@ -3,87 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الواجب الدراسي | التأكد من أمان الموقع</title>
+<title>الواجب الدراسي | فحص أمان الموقع وعرض الملف</title>
 <style>
-  body{font-family:Tahoma,Arial,sans-serif;background:#f4f6f8;margin:0;padding:20px;color:#222}
-  .box{max-width:650px;margin:auto;background:#fff;padding:25px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
-  h1{text-align:center;color:#0b4f6c}
+  body{font-family:Tahoma,Arial,sans-serif;background:#eef2f5;margin:0;padding:15px;color:#222}
+  .box{max-width:750px;margin:auto;background:#fff;padding:25px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.1)}
+  h1,h2{text-align:center;color:#0b4f6c}
   p{line-height:1.9;font-size:17px}
   .safe{background:#e6f7e6;border:1px solid #2e9e4f;padding:15px;border-radius:10px}
   .not-safe{background:#fdecec;border:1px solid #d9534f;padding:15px;border-radius:10px}
-  .btn{display:block;text-align:center;background:#0b4f6c;color:#fff;padding:14px;border-radius:10px;text-decoration:none;font-size:18px;margin-top:20px}
-  .files{margin-top:25px}
-  .file{background:#f0f4f7;padding:14px;border-radius:10px;margin:10px 0;display:flex;justify-content:space-between;align-items:center}
-  .file a{background:#0b4f6c;color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none}
-  .footer{text-align:center;color:#777;font-size:13px;margin-top:20px}
-</style>
-</head>
-<body>
-
-<div class="box">
-  <h1>الواجب الدراسي</h1>
-  <p>أهلاً وسهلاً بك يا دكتور، هذه الصفحة مخصصة لعرض الواجب الدراسي، والتأكد من أمان الاتصال قبل عرض الملفات.</p>
-
-  <div id="security"></div>
-
-  <p><b>نتيجة الفحص:</b> <span id="result">جارٍ فحص أمان الاتصال...</span></p>
-  <p><b>نوع الاتصال:</b> <span id="protocol"></span></p>
-  <p><b>رابط الموقع:</b> <span id="url"></span></p>
-
-  <div id="content" style="display:none">
-    <h2>الملفات المطلوبة</h2>
-    <p>فيما يلي الملفات التي طلبتها، يمكنك تحميلها بالضغط على زر تحميل:</p>
-
-    <div class="files">
-      <!-- غيري اسم الملف والرابط هنا -->
-      <div class="file">
-        <span>📄 الملف الأول: تقرير الواجب (PDF)</span>
-        <a href="report.pdf" download>تحميل</a>
-      </div>
-
-      <div class="file">
-        <span>📊 الملف الثاني: العرض التقديمي</span>
-        <a href="presentation.pptx" download>تحميل</a>
-      </div>
-
-      <div class="file">
-        <span>📝 الملف الثالث: ملخص الواجب (Word)</span>
-        <a href="summary.docx" download>تحميل</a>
-      </div>
-    </div>
-
-    <a class="btn" href="#content">فتح الملفات وعرضها</a>
-  </div>
-
-  <div class="footer">تم إعداد هذا الموقع لأغراض تعليمية</div>
-</div>
-
-<script>
-  // فحص أمان الموقع
-  const isSecure = window.isSecureContext;
-  const protocol = window.location.protocol;
-  const url = window.location.href;
-
-  document.getElementById('protocol').textContent = protocol;
-  document.getElementById('url').textContent = url;
-
-  const securityBox = document.getElementById('security');
-  const result = document.getElementById('result');
-  const content = document.getElementById('content');
-
-  if (isSecure && protocol === 'https:') {
-    securityBox.className = 'safe';
-    securityBox.innerHTML = '✅ <b>الموقع آمن</b><br>يتم الاتصال عبر بروتوكول آمن (HTTPS)، ويمكنك المتابعة بأمان.';
-    result.textContent = 'الموقع آمن - الاتصال مشفر';
-    content.style.display = 'block';
-  } else {
-    securityBox.className = 'not-safe';
-    securityBox.innerHTML = '⚠️ <b>الموقع غير آمن</b><br>يتم الاتصال عبر بروتوكول غير مشفر (HTTP). يرجى عدم إدخال أي بيانات حساسة.';
-    result.textContent = 'الموقع غير آمن - الاتصال غير مشفر';
-    // لو عايزة الملفات ما تظهر إلا لما يكون آمن، خلي السطر الجاي مخفي
-    content.style.display = 'block';
-  }
-</script>
-
-</body>
-</html>
+  .btn{display:block;text-align:center;background:#0b4f6c;color:#fff;padding:14px;border-radius:10px;text-decoration:none;margin-top:15px;font-size:18px}
+  iframe{width:100%;height:600px;border:1px solid #ccc;border-radius:10px;margin-top:15px}
+  .footer{text
